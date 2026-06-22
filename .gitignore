@@ -1,0 +1,16 @@
+# --- Frontend (Node / Vite) ---
+node_modules/
+dist/
+*.local
+.env
+
+# --- Backend (.NET) ---
+bin/
+obj/
+
+# --- Editor / OS ---
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store

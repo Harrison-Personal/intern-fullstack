@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- The .NET version this project targets. .NET 10 is the current LTS. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Treat all <Nullable> reference types strictly — catches null bugs early. -->
+    <Nullable>enable</Nullable>
+    <!-- Lets you use top-level statements and newer C# features without extra ceremony. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
+
+</Project>

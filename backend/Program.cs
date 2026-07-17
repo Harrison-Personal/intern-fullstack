@@ -1,7 +1,10 @@
 // Program.cs is the entry point of the .NET app. It configures services and
 // the HTTP request pipeline, then starts the web server.
 
+using Backend.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
 
 // --- Register services (dependency injection) ---
 
@@ -10,7 +13,9 @@ builder.Services.AddControllers();
 
 // Our in-memory data store. AddSingleton = one shared instance for the whole app,
 // so todos persist while the server is running.
-builder.Services.AddSingleton<Backend.Services.TodoStore>();
+
+builder.Services.AddSingleton<Backend.Services.ClaudeService>();
+
 
 // CORS = Cross-Origin Resource Sharing. The browser blocks the frontend
 // (localhost:5173) from calling the backend (localhost:5081) unless the backend
@@ -38,6 +43,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+
 
 app.UseCors(FrontendCors);  // must come before MapControllers
 app.MapControllers();       // wires up the [Route] attributes on our controllers

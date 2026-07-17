@@ -13,7 +13,13 @@ body {
   padding: 2rem 1rem;
 }
 
+/*flex-direction stacks messages vertically*/
 .container {
+  /* how blocks are laid out*/
+  display: flex;
+  flex-direction: column;
+  /*100% of visible broswer window height*/
+  height : 100vh;
   max-width: 480px;
   margin: 0 auto;
   background: #fff;
@@ -43,6 +49,7 @@ h1 {
 
 .add-form {
   display: flex;
+  order : 2;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
@@ -69,50 +76,41 @@ button:hover {
   background: #4338ca;
 }
 
-.todo-list {
+.input-message
+{
+  display: flex;
+  flex-direction: column; 
+  /* flex : 1 takes up all the space the other peices dont need*/
+  flex : 1;
+  /*only shows scrollbar if content overflows*/
+  overflow-y: auto;
+  order : 1;
   list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
 }
 
-.todo-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-}
+.user
+{
+  background: grey;
+  border: 1px solid grey;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  align-self : flex-end;
+  width: fit-content;
 
-.todo-list li.done span {
-  text-decoration: line-through;
-  color: #9ca3af;
-}
 
-.todo-list label {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  cursor: pointer;
 }
+.Apex
+{
+  background: rgba(73, 73, 239, 0.683);
+  border: 1px solid rgba(73, 73, 239, 0.683);
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: white;
+  align-self: flex-start;
+  width: fit-content;
 
-.todo-list .empty {
-  justify-content: center;
-  color: #9ca3af;
-  border-style: dashed;
-}
 
-button.delete {
-  background: transparent;
-  color: #9ca3af;
-  padding: 0.2rem 0.5rem;
-  font-size: 1rem;
-}
 
-button.delete:hover {
-  background: #fee2e2;
-  color: #991b1b;
 }

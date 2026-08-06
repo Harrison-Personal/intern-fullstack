@@ -6,12 +6,23 @@
 // variable; hard-coding it is fine while learning.
 const API_BASE = "http://localhost:5081/api";
 
-// This TypeScript type mirrors the C# Todo model on the backend. Keeping the
-// two in sync is part of fullstack work.
-export interface Todo {
+
+export interface ClaudeMessage{
   id: number;
-  title: string;
-  isDone: boolean;
+  message: string;
+  role: string;
+}
+
+//createClaudeMessage allows this function to be usable from other files, with string message as a parameter
+//fetch is a browser function that will make an HTTP request and  return a ClaudeMessage type
+export function createClaudeMessage(message: string): Promise<ClaudeMessage>
+{
+  return fetch (`${API_BASE}/claude_controller`, { //URL as first argument
+    method: "POST",
+    headers: {"Content-Type": "application/json"}, //tells backend what follows is JSON
+    body: JSON.stringify({text: message}) //converts JS message into raw text
+  }).then((r) => handle <ClaudeMessage>(r)); //.then runs an inline function (arrow function) after fetch, 
+  //handle converts it ClaudeMessage format
 }
 
 // A small helper that throws if the response isn't OK, then parses JSON.
@@ -23,28 +34,5 @@ async function handle<T>(res: Response): Promise<T> {
   return res.status === 204 ? (undefined as T) : await res.json();
 }
 
-export function getTodos(): Promise<Todo[]> {
-  return fetch(`${API_BASE}/todos`).then((r) => handle<Todo[]>(r));
-}
 
-export function createTodo(title: string): Promise<Todo> {
-  return fetch(`${API_BASE}/todos`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title }),
-  }).then((r) => handle<Todo>(r));
-}
 
-export function updateTodo(todo: Todo): Promise<Todo> {
-  return fetch(`${API_BASE}/todos/${todo.id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title: todo.title, isDone: todo.isDone }),
-  }).then((r) => handle<Todo>(r));
-}
-
-export function deleteTodo(id: number): Promise<void> {
-  return fetch(`${API_BASE}/todos/${id}`, { method: "DELETE" }).then((r) =>
-    handle<void>(r)
-  );
-}
